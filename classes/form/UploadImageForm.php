@@ -3,8 +3,8 @@
 /**
  * @file classes/form/UploadImageForm.inc.php
  *
- * Copyright (c) 2014-2020 Simon Fraser University
- * Copyright (c) 2003-2020 John Willinsky
+ * Copyright (c) 2014-2026 Simon Fraser University
+ * Copyright (c) 2003-2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file LICENSE.
  *
  * @class UploadImageForm
@@ -147,17 +147,17 @@ class UploadImageForm extends Form
      */
     public function deleteCoverImage($request)
     {
-        assert($request->getUserVar('coverImage') != '' && $request->getUserVar('submissionId') != '');
+        // The file name is taken from the publication, not from the request
+        $coverImage = $this->publication->getLocalizedData('coverImage');
+        $file = is_array($coverImage) ? ($coverImage['uploadName'] ?? '') : '';
 
-        $file = $request->getUserVar('coverImage');
-
-        // Remove cover image and alt text from article settings
-        $locale = Locale::getLocale();
+        // Remove cover image and alt text from the publication
         Repo::publication()->edit($this->publication, ['coverImage' => []]);
 
-        // Remove the file
+        // Remove the file and its thumbnail
         $publicFileManager = new PublicFileManager();
-        if ($publicFileManager->removeContextFile($this->submission->getContextId(), $file)) {
+        if ($file !== '' && $publicFileManager->removeContextFile($this->submission->getContextId(), $file)) {
+            $publicFileManager->removeContextFile($this->submission->getContextId(), Repo::publication()->getThumbnailFileName($file));
             $json = new JSONMessage(true);
             $json->setEvent('fileDeleted');
             return $json;

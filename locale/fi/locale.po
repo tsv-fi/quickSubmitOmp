@@ -53,3 +53,14 @@ msgstr "Lisää DOI-tunnukset lukuihin"
 msgid "plugins.importexport.quickSubmit.assignPublicationDoi"
 msgstr "Lisää DOI-tunnus kirjaan"
 
+msgid "plugins.importexport.quickSubmit.titleRequired"
+msgstr "Anna kirjan nimeke."
+
+msgid "plugins.importexport.quickSubmit.abstractRequired"
+msgstr "Anna kirjan abstrakti."
+
+msgid "plugins.importexport.quickSubmit.authorRequired"
+msgstr "Vähintään yksi tekijä vaaditaan."
+
+msgid "plugins.importexport.quickSubmit.localeRequired"
+msgstr "Valitse kirjan kieli."

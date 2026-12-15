@@ -53,3 +53,14 @@ msgstr "Assign DOIs to chapters"
 msgid "plugins.importexport.quickSubmit.assignPublicationDoi"
 msgstr "Assign DOI to publication"
 
+msgid "plugins.importexport.quickSubmit.titleRequired"
+msgstr "Please enter the title of the book."
+
+msgid "plugins.importexport.quickSubmit.abstractRequired"
+msgstr "Please enter the abstract of the book."
+
+msgid "plugins.importexport.quickSubmit.authorRequired"
+msgstr "At least one contributor is required."
+
+msgid "plugins.importexport.quickSubmit.localeRequired"
+msgstr "Please select the language of the book."

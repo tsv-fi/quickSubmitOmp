@@ -1,8 +1,8 @@
 {**
  * templates/index.tpl
  *
- * Copyright (c) 2013-2020 Simon Fraser University
- * Copyright (c) 2003-2020 John Willinsky
+ * Copyright (c) 2013-2026 Simon Fraser University
+ * Copyright (c) 2003-2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file LICENSE.
  *
  * Template for one-page submission form
@@ -38,6 +38,7 @@
 
 			{csrf}
 			{include file="controllers/notification/inPlaceNotification.tpl" notificationId="quickSubmitFormNotification"}
+			{include file="common/formErrors.tpl"}
 
 			{* There is only one supported submission locale; choose it invisibly *}
 			{if count($supportedSubmissionLocaleNames) == 1}

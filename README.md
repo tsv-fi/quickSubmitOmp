@@ -1,7 +1,7 @@
 # OMP QuickSubmit Plugin
 
 - OMP QuickSubmit Plugin
-- Version: 3.4.0
+- Version: 3.4.0.1
 
 About
 -----
