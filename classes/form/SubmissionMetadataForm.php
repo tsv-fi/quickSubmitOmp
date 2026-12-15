@@ -3,8 +3,8 @@
 /**
  * @file classes/submission/SubmissionMetadataForm.php
  *
- * Copyright (c) 2014-2021 Simon Fraser University
- * Copyright (c) 2003-2021 John Willinsky
+ * Copyright (c) 2014-2026 Simon Fraser University
+ * Copyright (c) 2003-2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * @class SubmissionMetadataForm
@@ -60,9 +60,9 @@ class SubmissionMetadataForm
     public function addChecks($submission)
     {
         // Validation checks.
-        $this->_parentForm->addCheck(new \PKP\form\validation\FormValidatorLocale($this->_parentForm, 'title', 'required', 'submission.submit.form.titleRequired', $submission->getCurrentPublication()->getData('locale')));
+        $this->_parentForm->addCheck(new \PKP\form\validation\FormValidatorLocale($this->_parentForm, 'title', 'required', 'plugins.importexport.quickSubmit.titleRequired', $submission->getCurrentPublication()->getData('locale')));
         if ($this->_getAbstractsRequired($submission)) {
-            $this->_parentForm->addCheck(new \PKP\form\validation\FormValidatorLocale($this->_parentForm, 'abstract', 'required', 'submission.submit.form.abstractRequired', $submission->getCurrentPublication()->getData('locale')));
+            $this->_parentForm->addCheck(new \PKP\form\validation\FormValidatorLocale($this->_parentForm, 'abstract', 'required', 'plugins.importexport.quickSubmit.abstractRequired', $submission->getCurrentPublication()->getData('locale')));
         }
 
         // Validates that at least one author has been added.
@@ -70,9 +70,12 @@ class SubmissionMetadataForm
             $this->_parentForm,
             'authors',
             'required',
-            'submission.submit.form.authorRequired',
+            'plugins.importexport.quickSubmit.authorRequired',
             function () use ($submission) {
-                return !empty($submission->getCurrentPublication()->getData('authors'));
+                // The publication's authors are a collection, which is never empty(): count them
+                return Repo::author()->getCollector()
+                    ->filterByPublicationIds([$submission->getCurrentPublication()->getId()])
+                    ->getCount() > 0;
             }
         ));
 

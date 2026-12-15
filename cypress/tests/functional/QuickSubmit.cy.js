@@ -1,8 +1,8 @@
 /**
  * @file cypress/tests/functional/QuickSubmit.cy.js
  *
- * Copyright (c) 2014-2023 Simon Fraser University
- * Copyright (c) 2000-2023 John Willinsky
+ * Copyright (c) 2014-2026 Simon Fraser University
+ * Copyright (c) 2000-2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file LICENSE.
  *
  */
@@ -11,7 +11,7 @@ describe('Quick Submit plugin tests', function() {
 	it('Creates a published quick submission', function() {
 		cy.login('admin', 'admin', 'publicknowledge');
 
-		cy.get('.app__nav a:contains("Tools")').click();
+		cy.get('nav').contains('Tools').click();
 		cy.get('a:contains("QuickSubmit Plugin")').click();
 		cy.get('select[id="seriesId"]').select('Library & Information Studies');
 		cy.waitJQuery(); // Wait for form resubmission hack on section change.
@@ -30,7 +30,7 @@ describe('Quick Submit plugin tests', function() {
 		cy.get('select[id="country"]').select('Canada');
 		cy.get('input[id^=email-]').type('qsubmitter@mailinator.com', {delay: 0});
 		cy.get('input[id^="affiliation-en-"]').type('Queens University', {delay: 0});
-		cy.get('label:contains("Author")').click({multiple: true, force: true});
+		cy.get('form[id="editAuthor"] label:contains("Author")').first().click({force: true});
 		cy.get('form[id="editAuthor"] button:contains("Save")').click();
 		cy.get('div:contains("Author added.")');
 
@@ -52,7 +52,7 @@ describe('Quick Submit plugin tests', function() {
 		cy.get('button').contains('Complete').click();
 		cy.wait(1000);
 		cy.get('a:contains("Not Available")').click();
-		cy.get('.pkpModalConfirmButton').click();
+		cy.get('[role="dialog"] button:contains("OK")').click();
 		cy.wait(1000);
 		cy.get('a:contains("Set Terms")').click();
 		cy.get('label:contains(Open Access) input').check();
@@ -87,7 +87,7 @@ describe('Quick Submit plugin tests', function() {
 	it('Creates an unpublished quick submission', function() {
 		cy.login('admin', 'admin', 'publicknowledge');
 
-		cy.get('.app__nav a:contains("Tools")').click();
+		cy.get('nav').contains('Tools').click();
 		cy.get('a:contains("QuickSubmit Plugin")').click();
 		cy.waitJQuery(); // Wait for form resubmission hack on section change.
 		cy.wait(2000); // FIXME: Detached element delay
@@ -105,7 +105,7 @@ describe('Quick Submit plugin tests', function() {
 		cy.get('select[id="country"]').select('Canada');
 		cy.get('input[id^=email-]').type('qsubmitter@mailinator.com', {delay: 0});
 		cy.get('input[id^="affiliation-en-"]').type('Queens University', {delay: 0});
-		cy.get('label:contains("Author")').click({multiple: true, force: true});
+		cy.get('form[id="editAuthor"] label:contains("Author")').first().click({force: true});
 		cy.get('form[id="editAuthor"] button:contains("Save")').click();
 		cy.get('div:contains("Author added.")');
 

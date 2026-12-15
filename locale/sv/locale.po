@@ -1,0 +1,67 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-15T00:00:00+00:00\n"
+"PO-Revision-Date: 2026-12-15T00:00:00+00:00\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "plugins.importexport.quickSubmit.displayName"
+msgstr "OMP QuickSubmit-pluginet"
+
+msgid "plugins.importexport.quickSubmit.description"
+msgstr "Plugin för enstegsinmatning"
+
+msgid "plugins.importexport.quickSubmit.descriptionLong"
+msgstr "Det här pluginet låter dig snabbt registrera färdiga bidrag till produktionssteget eller direkt till katalogen."
+
+msgid "plugins.importexport.quickSubmit.success"
+msgstr "Boken har lagts till"
+
+msgid "plugins.importexport.quickSubmit.successDescription"
+msgstr "Boken skapades utan problem."
+
+msgid "plugins.importexport.quickSubmit.successReturn"
+msgstr "Gå tillbaka till QuickSubmit-pluginet."
+
+msgid "plugins.importexport.quickSubmit.cancel"
+msgstr "Avbruten"
+
+msgid "plugins.importexport.quickSubmit.cancelDescription"
+msgstr "Bidraget avbröts."
+
+msgid "plugins.importexport.quickSubmit.published"
+msgstr "Publicerad"
+
+msgid "plugins.importexport.quickSubmit.unpublished"
+msgstr "Opublicerad"
+
+msgid "plugins.importexport.quickSubmit.goToSubmission"
+msgstr "Gå till bidrag"
+
+msgid "plugins.pubIds.doi.editor.doiObjectTypePublication"
+msgstr "Publikation"
+
+msgid "plugins.importexport.quickSubmit.assignChapterDoi"
+msgstr "Tilldela DOI till kapitel"
+
+msgid "plugins.importexport.quickSubmit.assignPublicationDoi"
+msgstr "Tilldela DOI till publikationen"
+
+msgid "plugins.importexport.quickSubmit.titleRequired"
+msgstr "Ange bokens titel."
+
+msgid "plugins.importexport.quickSubmit.abstractRequired"
+msgstr "Ange bokens abstract."
+
+msgid "plugins.importexport.quickSubmit.authorRequired"
+msgstr "Minst en medarbetare krävs."
+
+msgid "plugins.importexport.quickSubmit.localeRequired"
+msgstr "Välj bokens språk."

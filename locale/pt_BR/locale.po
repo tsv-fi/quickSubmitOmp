@@ -54,3 +54,15 @@ msgstr "Designar DOIs para o capítulo"
 
 msgid "plugins.importexport.quickSubmit.assignPublicationDoi"
 msgstr "Designar DOI para a publicação"
+
+msgid "plugins.importexport.quickSubmit.titleRequired"
+msgstr "Informe o título do livro."
+
+msgid "plugins.importexport.quickSubmit.abstractRequired"
+msgstr "Informe o resumo do livro."
+
+msgid "plugins.importexport.quickSubmit.authorRequired"
+msgstr "É necessário pelo menos um contribuidor."
+
+msgid "plugins.importexport.quickSubmit.localeRequired"
+msgstr "Selecione o idioma do livro."

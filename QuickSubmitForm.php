@@ -3,8 +3,8 @@
 /**
  * @file QuickSubmitForm.inc.php
  *
- * Copyright (c) 2013-2020 Simon Fraser University
- * Copyright (c) 2003-2020 John Willinsky
+ * Copyright (c) 2013-2026 Simon Fraser University
+ * Copyright (c) 2003-2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file LICENSE.
  *
  * @class QuickSubmitForm
@@ -94,7 +94,7 @@ class QuickSubmitForm extends Form
         if (!is_array($supportedSubmissionLocales) || count($supportedSubmissionLocales) < 1) {
             $supportedSubmissionLocales = [$this->_context->getPrimaryLocale()];
         }
-        $this->addCheck(new \PKP\form\validation\FormValidatorInSet($this, 'locale', 'required', 'submission.submit.form.localeRequired', $supportedSubmissionLocales));
+        $this->addCheck(new \PKP\form\validation\FormValidatorInSet($this, 'locale', 'required', 'plugins.importexport.quickSubmit.localeRequired', $supportedSubmissionLocales));
 
         $this->addCheck(new \PKP\form\validation\FormValidatorUrl($this, 'licenseUrl', 'optional', 'form.url.invalid'));
     }
@@ -253,6 +253,24 @@ class QuickSubmitForm extends Form
     }
 
     /**
+     * Get the ID of the user's press manager group in this press, if they have one.
+     * The new submission is assigned to the user with it.
+     */
+    public function getManagerUserGroupId(): ?int
+    {
+        $user = $this->_request->getUser();
+        if (!$user) {
+            return null;
+        }
+        $userGroup = UserGroup::query()
+            ->withUserIds([$user->getId()])
+            ->withContextIds([$this->_context->getId()])
+            ->withRoleIds([Role::ROLE_ID_MANAGER])
+            ->first();
+        return $userGroup ? (int) $userGroup->id : null;
+    }
+
+    /**
      * Initialize form data for a new form.
      */
     public function initData()
@@ -260,6 +278,12 @@ class QuickSubmitForm extends Form
         $this->_data = [];
 
         if (!$this->_submission) {
+            // Check before creating anything, so that no empty submission is left behind
+            $userGroupId = $this->getManagerUserGroupId();
+            if (!$userGroupId) {
+                throw new \Exception('QuickSubmit needs a press manager role in this press.');
+            }
+
             $this->_data['locale'] = $this->getDefaultFormLocale();
 
             // Create and insert a new submission
@@ -283,19 +307,8 @@ class QuickSubmitForm extends Form
 
             $this->_metadataForm->initData($this->_submission);
 
-            // Add the user manager group (first that is found) to the stage_assignment for that submission
+            // Assign the user to the submission with their press manager group (found above)
             $user = $this->_request->getUser();
-
-            $managerUserGroups = UserGroup::query()
-                ->withUserIds([$user->getId()])
-                ->withContextIds([$this->_context->getId()])
-                ->withRoleIds([Role::ROLE_ID_MANAGER])
-                ->get();
-
-            // $userGroupId is being used for Repo::stageAssignment()->build(...)
-            // This build function needs the userGroupId
-            // So here the first function should fail if no manager user group is found.
-            $userGroupId = $managerUserGroups->firstOrFail()->id;
 
             // Pre-fill the copyright information fields from setup (#7236)
             $this->_data['licenseUrl'] = $this->_context->getData('licenseUrl');
@@ -343,17 +356,22 @@ class QuickSubmitForm extends Form
     }
 
     /**
-     * cancel submit
+     * Cancel the submission: delete the draft this form created.
      */
     public function cancel()
     {
         $submission = Repo::submission()->get((int) $this->getData('submissionId'));
-        if ($this->_submission->getData('contextId') != $this->_context->getId()) {
+        if (!$submission) {
+            return;
+        }
+        if ($submission->getData('contextId') != $this->_context->getId()) {
             throw new \Exception('Submission not in context!');
         }
-        if ($submission) {
-            Repo::submission()->delete($submission);
+        // Only an unfinished draft: a saved submission is never deleted here
+        if (!$submission->getData('submissionProgress')) {
+            throw new \Exception('Only an unfinished QuickSubmit submission can be cancelled.');
         }
+        Repo::submission()->delete($submission);
     }
 
     /**
