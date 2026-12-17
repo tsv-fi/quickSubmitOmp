@@ -291,6 +291,8 @@ class QuickSubmitForm extends Form
             $this->_submission->setData('contextId', $this->_context->getId());
             $this->_submission->setData('status', PKPSubmission::STATUS_QUEUED);
             $this->_submission->setData('submissionProgress', 'start');
+            // The draft can also be finished in the submission wizard, which does not ask the work type
+            $this->_submission->setData('workType', Submission::WORK_TYPE_AUTHORED_WORK);
             $this->_submission->stampLastActivity();
             $this->_submission->setData('stageId', WORKFLOW_STAGE_ID_SUBMISSION);
             $this->_submission->setData('locale', $this->getDefaultFormLocale());
